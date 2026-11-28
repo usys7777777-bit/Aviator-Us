@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USY US · VIP &amp; Gaming Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            gaming: ['Orbitron', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       MULTI-THEME TOKENS (CYBER, ROYAL, NEON, CAT MEOW EDITION)
+       ===================================================================== */
+    :root,
+    [data-theme="cyber"] {
+      --bg-main: #080f1e;
+      --bg-header: rgba(7, 13, 26, 0.94);
+      --bg-surface: #111c33;
+      --bg-input: #0a1324;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-text: #04101f;
+      --border-color: rgba(56, 189, 248, 0.25);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    [data-theme="royal"] {
+      --bg-main: #120924;
+      --bg-header: rgba(20, 10, 40, 0.94);
+      --bg-surface: #1f113b;
+      --bg-input: #140a29;
+      --accent: #c084fc;
+      --accent-hover: #d8b4fe;
+      --accent-text: #120724;
+      --border-color: rgba(192, 132, 252, 0.3);
+      --text-primary: #faf5ff;
+      --text-secondary: #d8b4fe;
+    }
+
+    [data-theme="neon"] {
+      --bg-main: #04130e;
+      --bg-header: rgba(5, 22, 16, 0.94);
+      --bg-surface: #0b241b;
+      --bg-input: #061711;
+      --accent: #34d399;
+      --accent-hover: #6ee7b7;
+      --accent-text: #03150e;
+      --border-color: rgba(52, 211, 153, 0.28);
+      --text-primary: #ecfdf5;
+      --text-secondary: #86efac;
+    }
+
+    [data-theme="cat"] {
+      --bg-main: #1b0e19;
+      --bg-header: rgba(33, 16, 31, 0.94);
+      --bg-surface: #2c1729;
+      --bg-input: #1d0f1b;
+      --accent: #f472b6;
+      --accent-hover: #f9a8d4;
+      --accent-text: #1c0917;
+      --border-color: rgba(244, 114, 182, 0.38);
+      --text-primary: #fdf2f8;
+      --text-secondary: #f9a8d4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .theme-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .theme-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .theme-accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .theme-accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .theme-accent-text {
+      color: var(--accent);
+    }
+
+    .theme-subtext {
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       HYPNOTIC OPTICAL ILLUSION ANIMATION
+       ===================================================================== */
+    @keyframes illusionSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes illusionSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes illusionBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .illusion-cw {
+      transform-origin: 50px 50px;
+      animation: illusionSpinCW 6.5s linear infinite;
+    }
+
+    .illusion-ccw {
+      transform-origin: 50px 50px;
+      animation: illusionSpinCCW 4.5s linear infinite;
+    }
+
+    .illusion-breath {
+      animation: illusionBreath 2.8s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       GLOWING 7-STAR GOLD RATING STYLES
+       ===================================================================== */
+    .gold-star-active {
+      color: #FFD700;
+      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.8));
+      transform: scale(1.06);
+    }
+
+    .gold-star-inactive {
+      color: rgba(255, 215, 0, 0.65);
+    }
+
+    /* Cat Meow Theme Accents */
+    .cat-only {
+      display: none;
+    }
+
+    [data-theme="cat"] .cat-only {
+      display: inline-flex;
+    }
+
+    [data-theme="cat"] .cat-card-border {
+      box-shadow: 0 12px 30px -10px rgba(244, 114, 182, 0.25);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body data-theme="cyber" class="min-h-screen flex flex-col justify-between">
+
+  <!-- Non-blocking Toast Banner Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- =====================================================================
+       1. TOP HEADER: CUSTOMIZABLE MAIN HEADLINE + HYPNOTIC ILLUSION + 4 THEMES + OWNER
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 theme-header backdrop-blur-md px-3 sm:px-5 py-3 shadow-xl">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: Main Headline + Hypnotic Optical Illusion Graphic Directly Beside It -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div onclick="handleBrandTap()" title="Tap 3 times for Owner access" class="cursor-pointer select-none flex items-center gap-2 min-w-0">
+          <span class="cat-only items-center justify-center w-9 h-9 rounded-full bg-pink-500/25 border border-pink-400 text-pink-200 text-lg shrink-0">
+            🐱
+          </span>
+          <h1 id="site-main-headline" class="font-gaming font-black text-2xl sm:text-4xl tracking-wider theme-accent-text truncate">
+            USY US
+          </h1>
+        </div>
+
+        <!-- Animated Hypnotic Optical Illusion Graphic Right Beside Headline -->
+        <div title="Hypnotic Vortex Illusion" class="illusion-breath relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 bg-gradient-to-tr from-sky-400 via-purple-500 to-amber-400 shadow-lg shrink-0">
+          <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+              <g class="illusion-ccw">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="9 9" />
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="7 7" />
+              </g>
+              <g class="illusion-cw">
+                <circle cx="50" cy="50" r="30" fill="none" stroke="#FFD700" stroke-width="4.5" stroke-dasharray="6 6" />
+                <circle cx="50" cy="50" r="22" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="5 5" />
+                <circle cx="50" cy="50" r="14" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="4 4" />
+              </g>
+              <circle cx="50" cy="50" r="6" fill="#38bdf8" />
+              <circle cx="50" cy="50" r="2.5" fill="#090d16" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 4 Theme Switcher Buttons + Owner Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
+          <button type="button" onclick="setSiteTheme('cyber')" data-theme-btn="cyber"
+            class="theme-pill p-2.5 sm:px-3 sm:py-1.5 rounded-lg text-xs font-bold transition">
+            Cyber
+          </button>
+          <button type="button" onclick="setSiteTheme('royal')" data-theme-btn="royal"
+            class="theme-pill p-2.5 sm:px-3 sm:py-1.5 rounded-lg text-xs font-bold transition">
+            Royal
+          </button>
+          <button type="button" onclick="setSiteTheme('neon')" data-theme-btn="neon"
+            class="theme-pill p-2.5 sm:px-3 sm:py-1.5 rounded-lg text-xs font-bold transition">
+            Neon
+          </button>
+          <button type="button" onclick="setSiteTheme('cat')" data-theme-btn="cat"
+            class="theme-pill p-2.5 sm:px-3 sm:py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1">
+            <span>🐱</span><span>Cat</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="header-owner-btn" type="button" onclick="handleOwnerHeaderBtn()"
+            class="p-2.5 sm:px-3.5 sm:py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-slate-100 font-semibold text-xs transition active:scale-95">
+            Owner Login
+          </button>
+          <button type="button" onclick="lockOwnerSession()"
+            class="p-2.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-slate-300 font-semibold text-xs transition active:scale-95">
+            Lock
+          </button>
+          <button type="button" onclick="logoutOwnerSession()"
+            class="p-2.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-800/90 hover:bg-red-950/70 border border-slate-600/70 text-slate-300 hover:text-red-300 font-semibold text-xs transition active:scale-95">
+            Logout
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT (TOP TO BOTTOM ORDER):
+       1. USY Gaming Zone Auto-Slider (10 Photo Slides)
+       2. Free Games Section (Playable Mini-Games + Owner Games)
+       3. VIP Groups Section (Large Wide Cards + 7-Star Gold + Share Button + NO Outer Delete)
+       4. Register a Group Form
+       ===================================================================== -->
+  <main class="max-w-6xl w-full mx-auto px-4 pt-5 pb-14 space-y-12 flex-1">
+
+    <!-- Quick Section Navigation -->
+    <nav aria-label="Section Navigation" class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#free-games-section"
+          class="px-4 py-2 rounded-full theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95">
+          Free Games
+        </a>
+        <a href="#vip-groups-section"
+          class="px-4 py-2 rounded-full theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95">
+          VIP Groups
+        </a>
+        <a href="#register-group-section"
+          class="px-4 py-2 rounded-full theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95">
+          Register Group
+        </a>
+      </div>
+
+      <div class="cat-only items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pink-500/20 border border-pink-400/50 text-pink-200 text-xs font-bold">
+        <span>🐾</span> Cat Meow Theme · Purr-fect Mode!
+      </div>
+    </nav>
+
+    <!-- 1. TOP: USY GAMING ZONE AUTO-SLIDER (10 SLIDES) -->
+    <section aria-label="USY Gaming Zone Slider"
+      class="relative w-full h-[300px] sm:h-[370px] md:h-[410px] rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-950">
+      <div id="hero-slides-container" class="relative w-full h-full"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-black/25 pointer-events-none"></div>
+
+      <div class="absolute bottom-16 left-5 sm:left-7 z-20 pointer-events-none">
+        <h2 id="hero-banner-title" class="font-sans font-extrabold text-2xl sm:text-3xl text-white drop-shadow">
+          USY Gaming Zone
+        </h2>
+        <p id="hero-banner-subtitle" class="text-xs sm:text-sm theme-accent-text font-semibold mt-0.5">
+          Featured Arena &amp; VIP Tournaments
+        </p>
+      </div>
+
+      <div class="absolute bottom-4 inset-x-5 sm:inset-x-7 z-20 flex items-center justify-between">
+        <button type="button" onclick="prevHeroSlide()"
+          class="px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/15 text-white font-semibold text-xs sm:text-sm transition active:scale-95">
+          Previous
+        </button>
+
+        <span id="hero-slide-counter" class="text-xs sm:text-sm font-bold text-slate-100 bg-black/65 px-3.5 py-1 rounded-full border border-white/15">
+          1 / 10
+        </span>
+
+        <button type="button" onclick="nextHeroSlide()"
+          class="px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/15 text-white font-semibold text-xs sm:text-sm transition active:scale-95">
+          Next
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MIDDLE: FREE GAMES SECTION (Playable Mini-Games + Owner Custom Games) -->
+    <section id="free-games-section" class="space-y-5">
+      <div>
+        <h2 class="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight flex items-center gap-2">
+          <span>Free Games</span>
+          <span class="cat-only text-xl">🐾</span>
+        </h2>
+        <p class="text-xs sm:text-sm theme-subtext mt-0.5">
+          Playable mini-games &amp; custom game portals added by the Owner
+        </p>
+      </div>
+
+      <div id="free-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. NEXT: LARGE WIDE VIP GROUPS CARDS (7-STAR GOLD + SHARE BUTTON + NO OUTER DELETE) -->
+    <section id="vip-groups-section" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight flex items-center gap-2">
+            <span>VIP Groups</span>
+            <span class="cat-only text-xl">🐱</span>
+          </h2>
+          <p class="text-xs sm:text-sm theme-subtext mt-0.5">
+            Ranked by Owner-verified Gold Star rating (0–7 ★) &amp; joining fee
+          </p>
+        </div>
+        <a href="#register-group-section"
+          class="px-4 py-2 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95">
+          + Register VIP Group
+        </a>
+      </div>
+
+      <div id="vip-groups-list" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
+    </section>
+
+    <!-- 4. BOTTOM: REGISTER A GROUP FORM -->
+    <section id="register-group-section" class="space-y-4">
+      <div>
+        <h2 class="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight">
+          Register a Group
+        </h2>
+        <p class="text-xs sm:text-sm theme-subtext mt-0.5">
+          Submit your group details and payment UTR for Owner verification before publishing
+        </p>
+      </div>
+
+      <div class="theme-card rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+        <form id="register-group-form" onsubmit="event.preventDefault()" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">Group Name *</label>
+              <input type="text" id="reg-group-name" required placeholder="Enter VIP Group Name"
+                class="w-full px-4 py-3 rounded-xl theme-input transition" />
+            </div>
+            <div>
+              <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">Admin Name *</label>
+              <input type="text" id="reg-admin-name" required placeholder="Enter Group Admin Name"
+                class="w-full px-4 py-3 rounded-xl theme-input transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">Joining Fee (INR ₹) *</label>
+              <input type="number" id="reg-joining-fee" required min="50" value="500"
+                class="w-full px-4 py-3 rounded-xl theme-input transition" />
+            </div>
+            <div>
+              <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">Charge Percentage (%) *</label>
+              <input type="number" id="reg-charge-percent" required min="0" max="100" value="5"
+                class="w-full px-4 py-3 rounded-xl theme-input transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-yellow-400 mb-1.5">
+                Admin Login Password *
+              </label>
+              <input type="text" id="reg-admin-login-pass" required placeholder="Password for Group Admin Panel"
+                class="w-full px-4 py-3 rounded-xl theme-input transition" />
+            </div>
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold theme-accent-text mb-1.5">
+                Admin Bypass Password *
+              </label>
+              <input type="text" id="reg-admin-bypass-pass" required placeholder="Password to enter without paying"
+                class="w-full px-4 py-3 rounded-xl theme-input transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">WhatsApp Group Link *</label>
+            <input type="url" id="reg-whatsapp-link" required placeholder="https://chat.whatsapp.com/..."
+              class="w-full px-4 py-3 rounded-xl theme-input transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">
+                Upload Group Photos (up to 6 images)
+              </label>
+              <div class="w-full px-3 py-2.5 rounded-xl theme-input">
+                <input type="file" id="reg-group-photos" accept="image/*" multiple
+                  class="w-full text-xs theme-subtext file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 file:text-slate-900 cursor-pointer" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">
+                Or Group Image URLs (comma-separated)
+              </label>
+              <textarea id="reg-group-photo-urls" rows="2" placeholder="https://example.com/1.jpg, https://example.com/2.jpg"
+                class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs transition"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium theme-subtext mb-1">Admin Profile Photo (Optional)</label>
+              <input type="file" id="reg-admin-photo" accept="image/*"
+                class="w-full text-xs theme-subtext file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-700 file:text-white cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium theme-subtext mb-1">Admin Own QR Code (Optional)</label>
+              <input type="file" id="reg-admin-qr" accept="image/*"
+                class="w-full text-xs theme-subtext file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-700 file:text-white cursor-pointer" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium theme-subtext mb-1.5">Group Description</label>
+            <textarea id="reg-group-desc" rows="2" placeholder="Describe group rules, rewards & schedule..."
+              class="w-full px-4 py-3 rounded-xl theme-input transition"></textarea>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+            <button type="button" onclick="initiateRegisterOwnerPayment()"
+              class="px-6 py-3 rounded-xl theme-accent-bg font-bold text-sm shadow-lg transition active:scale-95">
+              Continue to Owner Payment
+            </button>
+
+            <div class="flex items-center gap-2">
+              <input type="password" id="reg-owner-bypass-field" placeholder="Owner Password"
+                class="px-3 py-2 rounded-xl theme-input text-xs w-36" />
+              <button type="button" onclick="approveRegistrationViaOwnerBypass()"
+                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-xs transition">
+                Owner Instant Publish
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] theme-subtext">
+            New groups start at <strong>0 Stars</strong> and require Owner UTR approval (or Owner password publish) before going live.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="theme-header py-5 px-4 text-center text-xs sm:text-sm theme-subtext">
+    <span id="footer-brand-name">USY US</span> · VIP &amp; Gaming Hub
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: PLAYABLE MINI-GAMES MODAL
+       ===================================================================== -->
+  <div id="minigame-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md rounded-3xl p-6 shadow-2xl fade-in relative space-y-4">
+      <button type="button" onclick="closeMiniGameModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold uppercase">
+          Free Playable Arena
+        </span>
+        <h3 id="mg-title" class="font-gaming font-bold text-xl mt-1">Mini Game</h3>
+      </div>
+      <div id="mg-body" class="bg-black/35 border border-white/10 rounded-2xl p-4"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: GROUP SHARE MODAL (WhatsApp Share, Copy Link & Native Share)
+       ===================================================================== -->
+  <div id="share-group-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md rounded-3xl p-6 shadow-2xl fade-in relative space-y-4">
+      <button type="button" onclick="closeModal('share-group-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-bold uppercase">
+          Share VIP Group
+        </span>
+        <h3 id="share-group-title" class="font-gaming font-bold text-xl mt-1">VIP Group</h3>
+        <p id="share-group-meta" class="text-xs theme-subtext mt-0.5"></p>
+      </div>
+
+      <div class="bg-black/35 border border-white/10 rounded-2xl p-3.5 space-y-2">
+        <label class="block text-[11px] font-semibold theme-subtext">Shareable Link &amp; Invite Preview</label>
+        <input type="text" id="share-group-link-input" readonly
+          class="w-full px-3 py-2 rounded-xl theme-input text-xs font-mono select-all" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a id="share-whatsapp-anchor" href="#" target="_blank" rel="noopener noreferrer"
+          class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition">
+          <i class="fa-brands fa-whatsapp text-base"></i> Share on WhatsApp
+        </a>
+        <button type="button" onclick="copyShareGroupLink()"
+          class="py-3 px-4 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition active:scale-95">
+          <i class="fa-solid fa-copy"></i> Copy Link
+        </button>
+      </div>
+
+      <button type="button" onclick="triggerNativeShareForModal()"
+        class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-100 font-semibold text-xs flex items-center justify-center gap-2 transition">
+        <i class="fa-solid fa-share-nodes"></i> More Share Options (Device Share)
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: REGISTER GROUP OWNER PAYMENT UTR MODAL
+       ===================================================================== -->
+  <div id="register-payment-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md rounded-3xl p-6 shadow-2xl fade-in relative text-center space-y-4">
+      <button type="button" onclick="closeModal('register-payment-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+          Owner Payment Verification
+        </span>
+        <h3 class="font-bold text-xl mt-2">Pay Owner ₹1,000</h3>
+        <p class="text-xs theme-subtext mt-1">Scan Owner UPI QR, pay <strong class="text-yellow-400">₹1,000</strong>, and enter your UTR reference ID for Owner approval.</p>
+      </div>
+
+      <div class="bg-white p-3 rounded-2xl w-48 h-48 mx-auto shadow-lg flex items-center justify-center">
+        <img id="reg-modal-owner-qr" src="" alt="Owner UPI QR" class="w-full h-full object-contain" />
+      </div>
+
+      <div class="text-xs theme-subtext">
+        Owner UPI ID: <span id="reg-modal-owner-upi" class="text-yellow-400 font-bold select-all">usyus@ybl</span>
+      </div>
+
+      <div class="text-left space-y-1">
+        <label class="text-xs font-semibold theme-subtext">Payment UTR / Transaction ID *</label>
+        <input type="text" id="reg-payment-utr" placeholder="e.g., 432918475612"
+          class="w-full px-4 py-2.5 rounded-xl theme-input text-sm" />
+      </div>
+
+      <button type="button" onclick="submitGroupRegistrationForOwnerApproval()"
+        class="w-full py-3 rounded-xl theme-accent-bg font-bold text-sm shadow-lg transition active:scale-95">
+        Submit UTR for Owner Approval
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: VIP GROUP ENTRY GATE (UTR Payment OR Admin Bypass)
+       ===================================================================== -->
+  <div id="vip-entry-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card w-full max-w-md rounded-3xl p-6 shadow-2xl fade-in relative my-6 space-y-4">
+      <button type="button" onclick="closeModal('vip-entry-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center">
+        <span class="px-3 py-1 rounded-full bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 text-[11px] font-bold uppercase">
+          VIP Access Gate
+        </span>
+        <h3 id="entry-modal-group-name" class="font-gaming font-bold text-xl mt-2">VIP GROUP</h3>
+        <p class="text-xs theme-subtext mt-1">Pay joining fee or enter Admin Bypass Password</p>
+      </div>
+
+      <div class="bg-black/30 border border-white/10 rounded-2xl p-4 text-center space-y-3">
+        <div class="flex items-center justify-between text-xs px-1">
+          <span class="theme-subtext">Joining Fee:</span>
+          <span id="entry-modal-fee" class="font-gaming font-extrabold text-lg text-yellow-400">₹1,500</span>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl w-44 h-44 mx-auto shadow flex items-center justify-center">
+          <img id="entry-modal-owner-qr" src="" alt="Owner UPI QR" class="w-full h-full object-contain" />
+        </div>
+
+        <div class="text-[11px] theme-subtext">
+          Owner UPI: <span id="entry-modal-owner-upi" class="text-yellow-400 font-bold select-all">usyus@ybl</span>
+        </div>
+
+        <input type="text" id="entry-player-name" placeholder="Enter Your Name / WhatsApp *"
+          class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs" />
+
+        <input type="text" id="entry-payment-utr" placeholder="Enter Payment UTR / Transaction ID *"
+          class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs" />
+
+        <button type="button" onclick="confirmEntryPaymentAndUnlock()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition active:scale-95">
+          Verify UTR &amp; Enter VIP Group
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-white/10 space-y-2">
+        <label class="block text-[11px] theme-subtext text-center">
+          Have the Group <strong class="theme-accent-text">Admin Bypass Password</strong>?
+        </label>
+        <div class="flex gap-2">
+          <input type="password" id="entry-bypass-pass-input" placeholder="Enter Admin Bypass Password"
+            class="flex-1 px-3.5 py-2.5 rounded-xl theme-input text-xs" />
+          <button type="button" onclick="verifyEntryBypassPassword()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs transition">
+            Bypass
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: INSIDE VIP ROOM + 7-STAR DISPLAY + PENDING STAR REQUESTS
+       ===================================================================== -->
+  <div id="inside-vip-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="theme-card w-full max-w-3xl mx-auto rounded-3xl p-5 sm:p-6 shadow-2xl fade-in my-4 space-y-6">
+
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            Unlocked VIP Room
+          </span>
+          <h3 id="inside-group-name" class="font-gaming font-bold text-xl sm:text-2xl mt-0.5">VIP GROUP</h3>
+          <p id="inside-group-desc" class="text-xs theme-subtext mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal('inside-vip-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-black/35 border border-white/10 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <img id="inside-admin-avatar" src="" alt="Admin Photo" class="w-16 h-16 rounded-2xl object-cover border-2 border-yellow-400 shadow" />
+            <div>
+              <span class="px-2 py-0.5 rounded bg-yellow-400 text-slate-950 font-extrabold text-[10px] uppercase">
+                Group Admin
+              </span>
+              <h4 id="inside-admin-name" class="font-bold text-base sm:text-lg mt-0.5">Admin Name</h4>
+              <div id="inside-stars-row" class="flex items-center gap-1.5 mt-1.5"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="openShareGroupModal(currentInsideGroupId)"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-white font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-share-nodes"></i> Share
+            </button>
+            <a id="inside-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Group
+            </a>
+          </div>
+        </div>
+
+        <div id="inside-admin-login-bar" class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="text-xs text-yellow-400 font-semibold shrink-0">Group Admin Login:</div>
+          <input type="password" id="inside-admin-login-input" placeholder="Enter Admin Login Password"
+            class="flex-1 px-3.5 py-2 rounded-xl theme-input text-xs" />
+          <button type="button" onclick="authenticateInsideGroupAdmin()"
+            class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs transition shrink-0">
+            Unlock Admin Panel
+          </button>
+        </div>
+      </div>
+
+      <!-- Group Admin Management Panel -->
+      <div id="inside-admin-dashboard" class="hidden bg-black/40 border-2 border-yellow-400/50 rounded-2xl p-4 sm:p-5 space-y-5">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <h5 class="font-gaming text-sm font-bold text-yellow-400">ADMIN CONTROL PANEL</h5>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">
+            Admin Unlocked
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <div>
+            <label class="theme-subtext font-medium block mb-1">Admin Name</label>
+            <input type="text" id="edit-inside-admin-name" class="w-full px-3.5 py-2.5 rounded-xl theme-input" />
+          </div>
+          <div>
+            <label class="theme-subtext font-medium block mb-1">WhatsApp Group Link</label>
+            <input type="url" id="edit-inside-wa-link" class="w-full px-3.5 py-2.5 rounded-xl theme-input" />
+          </div>
+          <div>
+            <label class="text-yellow-400 font-medium block mb-1">Admin Login Password</label>
+            <input type="text" id="edit-inside-login-pass" class="w-full px-3.5 py-2.5 rounded-xl theme-input" />
+          </div>
+          <div>
+            <label class="theme-accent-text font-medium block mb-1">Admin Bypass Password</label>
+            <input type="text" id="edit-inside-bypass-pass" class="w-full px-3.5 py-2.5 rounded-xl theme-input" />
+          </div>
+          <div>
+            <label class="theme-subtext font-medium block mb-1">Admin Photo</label>
+            <input type="file" accept="image/*" onchange="handleInsideAdminPhotoChange(event)"
+              class="w-full theme-subtext file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-yellow-400 file:text-slate-950 file:font-bold cursor-pointer" />
+          </div>
+          <div>
+            <label class="theme-subtext font-medium block mb-1">Admin QR Code</label>
+            <input type="file" accept="image/*" onchange="handleInsideAdminQrChange(event)"
+              class="w-full theme-subtext file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 theme-accent-bg file:font-bold cursor-pointer" />
+          </div>
+        </div>
+
+        <button type="button" onclick="saveInsideAdminChanges()"
+          class="px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs transition">
+          Save Admin Profile &amp; Passwords
+        </button>
+
+        <!-- Star Upgrade Request Box (Submits UTR to Owner Pending Queue; NEVER auto-upgrades stars) -->
+        <div class="bg-black/45 border border-yellow-400/40 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h6 class="font-bold text-xs sm:text-sm text-yellow-400">
+              STAR UPGRADE REQUEST (₹1,000 / Star · Owner Approved Only)
+            </h6>
+            <span id="inside-star-badge" class="text-xs font-bold text-yellow-300">Current: 0 / 7 ★</span>
+          </div>
+          <p class="text-[11px] theme-subtext">
+            Submitting a UTR adds a <strong>Pending Approval</strong> item for the Owner. Stars only change when the Owner approves inside the Owner Master Dashboard.
+          </p>
+
+          <div id="inside-star-pending-notice" class="hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-semibold">
+            Pending Star Upgrade UTR submitted. Awaiting Owner approval.
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="inside-star-target-select" onchange="updateInsideStarCostPreview()"
+              class="px-3.5 py-2 rounded-xl theme-input text-xs"></select>
+            <span id="inside-star-cost-text" class="text-xs font-extrabold text-emerald-400">Cost: ₹1,000</span>
+            <button type="button" onclick="revealInsideStarPaymentBox()"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-bold text-xs shadow">
+              Pay &amp; Request Stars
+            </button>
+          </div>
+
+          <div id="inside-star-qr-payment-box" class="hidden pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center gap-4">
+            <div class="bg-white p-2 rounded-xl w-36 h-36 shrink-0">
+              <img id="inside-star-owner-qr" src="" alt="Owner QR" class="w-full h-full object-contain" />
+            </div>
+            <div class="space-y-2.5 flex-1 text-center sm:text-left">
+              <p class="text-xs theme-subtext">
+                Pay <strong id="inside-star-exact-amount" class="text-yellow-400">₹1,000</strong> to Owner QR and enter UTR below:
+              </p>
+              <input type="text" id="inside-star-utr-input" placeholder="Enter Payment UTR / Transaction ID *"
+                class="w-full px-3.5 py-2 rounded-xl theme-input text-xs" />
+              <button type="button" onclick="submitStarUpgradeRequestToOwner()"
+                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+                Submit UTR for Owner Approval
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <input type="text" id="inside-new-member-input" placeholder="Add member name or number"
+            class="flex-1 px-3.5 py-2 rounded-xl theme-input text-xs" />
+          <button type="button" onclick="addInsideGroupMember()"
+            class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+            + Add Member
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="md:col-span-2 bg-black/30 border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-bold uppercase tracking-wider theme-subtext">Member Directory</h5>
+            <span id="inside-members-total" class="text-xs theme-subtext">0 Members</span>
+          </div>
+          <div id="inside-members-container" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="bg-black/30 border border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center text-center space-y-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-yellow-400">Admin Payment QR</span>
+          <div class="bg-white p-2.5 rounded-2xl w-40 h-40 flex items-center justify-center shadow">
+            <img id="inside-admin-qr-display" src="" alt="Admin QR" class="w-full h-full object-contain" />
+          </div>
+          <p class="text-[11px] theme-subtext">Direct Group Admin QR</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: OWNER LOGIN MODAL (Default Password: 77)
+       ===================================================================== -->
+  <div id="owner-login-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card w-full max-w-sm rounded-3xl p-6 shadow-2xl fade-in relative">
+      <button type="button" onclick="closeModal('owner-login-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center mx-auto mb-3 theme-accent-text text-xl">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="font-gaming font-bold text-lg">OWNER LOGIN</h3>
+        <p class="text-xs theme-subtext mt-1">Enter Owner password (default: 77)</p>
+      </div>
+      <form onsubmit="submitOwnerLoginForm(event)" class="space-y-4">
+        <input type="password" id="owner-login-password-input" placeholder="Enter Owner Password" required
+          class="w-full px-4 py-3 rounded-2xl theme-input text-center tracking-widest" />
+        <button type="submit"
+          class="w-full py-3 rounded-2xl theme-accent-bg font-bold text-sm shadow-lg transition active:scale-95">
+          Unlock Owner Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 7: OWNER MASTER DASHBOARD (Headline Editor, Stars 0-7, Keep/Delete, Approvals, QR, Games)
+       ===================================================================== -->
+  <div id="owner-panel-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="theme-card w-full max-w-5xl mx-auto rounded-3xl p-5 sm:p-6 shadow-2xl fade-in my-4 space-y-6">
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl theme-accent-bg flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-crown"></i>
+          </span>
+          <div>
+            <h3 class="font-gaming font-bold text-lg sm:text-xl">OWNER MASTER DASHBOARD</h3>
+            <p class="text-xs theme-subtext">Edit site headline live, adjust stars (0–7★), Keep/Delete VIP groups &amp; approve UTRs</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('owner-panel-modal')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+          Close <i class="fa-solid fa-xmark ml-1"></i>
+        </button>
+      </div>
+
+      <!-- Live Main Site Headline Editor Card inside Owner Master Dashboard -->
+      <div class="bg-black/35 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="owner-headline-input" class="block text-xs font-bold theme-accent-text mb-1.5">
+            Main Site Headline (Live Header &amp; Footer Title)
+          </label>
+          <input type="text" id="owner-headline-input" placeholder="e.g., USY US"
+            class="w-full px-4 py-2.5 rounded-xl theme-input text-sm font-bold" />
+        </div>
+        <button type="button" onclick="saveSiteHeadlineFromOwner()"
+          class="px-5 py-2.5 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95 shrink-0">
+          Save Headline Live
+        </button>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchOwnerPanelTab('op-tab-vip')" id="btn-op-tab-vip"
+          class="op-tab-btn px-4 py-2 rounded-xl text-xs font-bold theme-accent-bg">
+          VIP Groups, Stars &amp; Keep/Delete
+        </button>
+        <button type="button" onclick="switchOwnerPanelTab('op-tab-approvals')" id="btn-op-tab-approvals"
+          class="op-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5">
+          <span>Pending UTR Approvals</span>
+          <span id="pending-badge-count" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span>
+        </button>
+        <button type="button" onclick="switchOwnerPanelTab('op-tab-qr')" id="btn-op-tab-qr"
+          class="op-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Owner UPI &amp; QR
+        </button>
+        <button type="button" onclick="switchOwnerPanelTab('op-tab-freegames')" id="btn-op-tab-freegames"
+          class="op-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Free Games
+        </button>
+        <button type="button" onclick="switchOwnerPanelTab('op-tab-security')" id="btn-op-tab-security"
+          class="op-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Owner Password
+        </button>
+      </div>
+
+      <!-- TAB 1: VIP GROUPS (0-7 STAR CONTROLS, KEEP / DELETE) -->
+      <div id="op-tab-vip" class="op-tab-content space-y-4">
+        <div class="overflow-x-auto rounded-2xl border border-white/10 bg-black/30">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/10 bg-black/40 theme-subtext uppercase text-[11px]">
+                <th class="py-3 px-4">Group &amp; Admin</th>
+                <th class="py-3 px-4">Fee / Charge</th>
+                <th class="py-3 px-4">Gold Stars (0–7 ★)</th>
+                <th class="py-3 px-4 text-right">Keep / Delete Group</th>
+              </tr>
+            </thead>
+            <tbody id="owner-vip-table-body" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: PENDING UTR APPROVALS -->
+      <div id="op-tab-approvals" class="op-tab-content hidden space-y-6">
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-yellow-400">Pending Star Upgrade UTR Approvals</h4>
+          <div id="owner-pending-stars-list" class="space-y-2.5"></div>
+        </div>
+        <div class="space-y-3 pt-3 border-t border-white/10">
+          <h4 class="text-sm font-bold theme-accent-text">Pending Group Registration UTR Approvals</h4>
+          <div id="owner-pending-groups-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: OWNER UPI & QR -->
+      <div id="op-tab-qr" class="op-tab-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-black/30 p-5 rounded-2xl border border-white/10">
+          <div class="flex flex-col items-center">
+            <div class="bg-white p-3 rounded-2xl shadow-lg w-52 h-52 flex items-center justify-center">
+              <img id="owner-panel-qr-img" src="" alt="Owner QR" class="w-full h-full object-contain" />
+            </div>
+            <span class="text-[11px] theme-subtext mt-2">Active Owner Payment QR</span>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold theme-subtext mb-1">Owner UPI ID</label>
+              <input type="text" id="owner-panel-upi-input" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold theme-subtext mb-1">Upload New QR Image</label>
+              <input type="file" accept="image/*" onchange="uploadNewOwnerQr(event)"
+                class="w-full text-xs theme-subtext file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold theme-accent-bg cursor-pointer" />
+            </div>
+            <button type="button" onclick="saveOwnerUpiSettings()" class="px-4 py-2.5 rounded-xl theme-accent-bg font-bold text-xs">
+              Save UPI ID
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FREE GAMES -->
+      <div id="op-tab-freegames" class="op-tab-content hidden space-y-5">
+        <form onsubmit="ownerAddFreeGame(event)" class="bg-black/30 p-4 rounded-2xl border border-white/10 space-y-3">
+          <h4 class="text-sm font-bold theme-accent-text">Add Custom Free Game</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="owner-fg-name" placeholder="Game Name" required
+              class="px-3.5 py-2.5 rounded-xl theme-input text-xs" />
+            <input type="url" id="owner-fg-link" placeholder="Game URL (https://...)" required
+              class="px-3.5 py-2.5 rounded-xl theme-input text-xs" />
+            <input type="file" id="owner-fg-photo" accept="image/*"
+              class="text-xs theme-subtext file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950 cursor-pointer" />
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+            + Add Free Game
+          </button>
+        </form>
+        <div id="owner-freegames-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- TAB 5: OWNER PASSWORD -->
+      <div id="op-tab-security" class="op-tab-content hidden max-w-md bg-black/30 p-5 rounded-2xl border border-white/10 space-y-4">
+        <h4 class="text-sm font-bold">Change Owner Password</h4>
+        <form onsubmit="ownerChangePassword(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs theme-subtext mb-1">Current Password</label>
+            <input type="password" id="owner-sec-old" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs theme-subtext mb-1">New Password</label>
+            <input type="password" id="owner-sec-new" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl theme-accent-bg font-bold text-xs">
+            Update Password
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+       ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'usy_us_gaming_hub_complete_v1';
+
+    function generateDefaultQrSvg() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+          <rect width="220" height="220" fill="#ffffff" rx="12"/>
+          <g fill="none" stroke="#0f172a" stroke-width="6">
+            <rect x="20" y="20" width="44" height="44" rx="4"/>
+            <rect x="156" y="20" width="44" height="44" rx="4"/>
+            <rect x="20" y="156" width="44" height="44" rx="4"/>
+          </g>
+          <g fill="#0f172a">
+            <rect x="32" y="32" width="20" height="20" rx="2"/>
+            <rect x="168" y="32" width="20" height="20" rx="2"/>
+            <rect x="32" y="168" width="20" height="20" rx="2"/>
+            <rect x="82" y="26" width="10" height="10"/><rect x="104" y="26" width="10" height="10"/><rect x="126" y="36" width="10" height="10"/>
+            <rect x="26" y="84" width="10" height="10"/><rect x="52" y="96" width="10" height="10"/><rect x="82" y="76" width="10" height="10"/><rect x="136" y="86" width="10" height="10"/><rect x="172" y="92" width="10" height="10"/>
+            <rect x="84" y="152" width="10" height="10"/><rect x="116" y="164" width="10" height="10"/><rect x="148" y="150" width="10" height="10"/><rect x="174" y="168" width="10" height="10"/>
+          </g>
+          <rect x="60" y="92" width="100" height="36" rx="8" fill="#0f172a"/>
+          <text x="110" y="115" text-anchor="middle" fill="#FFD700" font-family="sans-serif" font-weight="800" font-size="14">USY UPI QR</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    }
+
+    function createBannerSvg(title, subtitle, c1, c2, emoji) {
+      const uid = 'g' + Math.random().toString(36).slice(2, 8);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="480" fill="url(#${uid})"/>
+          <circle cx="450" cy="200" r="170" fill="rgba(255,255,255,0.06)"/>
+          <text x="450" y="190" text-anchor="middle" font-size="88">${emoji}</text>
+          <text x="450" y="278" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="42" letter-spacing="3" fill="#ffffff">${title}</text>
+          <text x="450" y="322" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" letter-spacing="2" fill="#fde047">${subtitle}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    }
+
+    function createAvatarSvg(initials, bg) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="${bg}" rx="24"/>
+          <text x="60" y="74" text-anchor="middle" fill="#FFD700" font-family="sans-serif" font-weight="900" font-size="42">${initials}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    }
+
+    const DEFAULT_SLIDES = [
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 1 · BATTLE ARENA', url: createBannerSvg('BATTLE ARENA', 'USY GAMING ZONE', '#2e1065', '#080f1e', '🎯') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 2 · AVIATOR FLIGHT', url: createBannerSvg('AVIATOR FLIGHT', 'HIGH MULTIPLIER ROOM', '#1e1b4b', '#080f1e', '✈️') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 3 · CYBER DRIFT', url: createBannerSvg('CYBER DRIFT', 'TURBO CIRCUIT', '#064e3b', '#080f1e', '🏎️') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 4 · DRAGON VAULT', url: createBannerSvg('DRAGON VAULT', 'ROYAL TREASURE', '#7f1d1d', '#080f1e', '🐉') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 5 · ROYAL CARDS', url: createBannerSvg('ROYAL CARDS', 'HIGH STAKES TABLES', '#1e3a8a', '#080f1e', '♠️') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 6 · NEON ROULETTE', url: createBannerSvg('NEON ROULETTE', 'PRECISION SPIN', '#4c1d95', '#080f1e', '🎡') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 7 · LUCKY MINES', url: createBannerSvg('LUCKY MINES', 'GEM EXPEDITION', '#0f172a', '#065f46', '💎') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 8 · THUNDER SPIN', url: createBannerSvg('THUNDER SPIN', 'MEGA JACKPOT', '#312e81', '#080f1e', '⚡') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 9 · GOLDEN 7-STAR', url: createBannerSvg('GOLDEN 7-STAR', 'TOP VIP RANKINGS', '#713f12', '#080f1e', '👑') },
+      { title: 'USY Gaming Zone', subtitle: 'SLIDE 10 · GRAND FINALS', url: createBannerSvg('GRAND FINALS', 'CHAMPIONS SERIES', '#581c87', '#080f1e', '🏆') }
+    ];
+
+    const DEFAULT_STATE = {
+      siteHeadline: 'USY US',
+      theme: 'cyber',
+      ownerPassword: '77',
+      ownerUpi: 'usyus@ybl',
+      ownerQr: generateDefaultQrSvg(),
+      heroSlides: DEFAULT_SLIDES,
+      customFreeGames: [],
+      pendingGroupRegistrations: [],
+      pendingStarUpgrades: [],
+      vipGroups: [
+        {
+          id: 'vip-1',
+          name: 'DIAMOND WARZONE SYNDICATE',
+          chargePercent: 5,
+          joiningFee: 2000,
+          stars: 7,
+          featured: true,
+          adminName: 'Aarav Sharma',
+          adminPhoto: createAvatarSvg('AS', '#1e293b'),
+          adminLoginPassword: '111',
+          adminBypassPassword: '111',
+          adminQr: generateDefaultQrSvg(),
+          whatsappLink: 'https://chat.whatsapp.com/',
+          description: 'Flagship 7-Star VIP squad with live sessions and priority support.',
+          slides: [
+            createBannerSvg('DIAMOND SYNDICATE', '7-STAR ELITE CLUB', '#713f12', '#080f1e', '👑'),
+            createBannerSvg('LIVE ARENA', 'DAILY SQUAD SESSIONS', '#2e1065', '#080f1e', '🔥'),
+            createBannerSvg('VERIFIED VIP', 'INSTANT MEMBER ACCESS', '#064e3b', '#080f1e', '💎')
+          ],
+          members: [
+            { name: 'Aarav Sharma (Admin)', isAdmin: true },
+            { name: 'Rohan Verma', isAdmin: false },
+            { name: 'Sneha Patel', isAdmin: false }
+          ]
+        },
+        {
+          id: 'vip-2',
+          name: 'GOLDEN DRAGON VIP ARENA',
+          chargePercent: 8,
+          joiningFee: 1000,
+          stars: 5,
+          featured: false,
+          adminName: 'Vikram Rathore',
+          adminPhoto: createAvatarSvg('VR', '#312e81'),
+          adminLoginPassword: '222',
+          adminBypassPassword: '222',
+          adminQr: generateDefaultQrSvg(),
+          whatsappLink: 'https://chat.whatsapp.com/',
+          description: '5-Star VIP gaming room with evening tournaments.',
+          slides: [
+            createBannerSvg('GOLDEN DRAGON', '5-STAR VIP ROOM', '#7f1d1d', '#080f1e', '🐉'),
+            createBannerSvg('EVENING RAIDS', 'TEAM TOURNAMENTS', '#1e3a8a', '#080f1e', '⚡')
+          ],
+          members: [
+            { name: 'Vikram Rathore (Admin)', isAdmin: true },
+            { name: 'Kabir Khan', isAdmin: false }
+          ]
+        }
+      ]
+    };
+
+    let appState = loadState();
+    let isOwnerUnlocked = false;
+    let heroIdx = 0;
+    let heroTimer = null;
+    let vipSlideIdx = {};
+    let vipTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+        }
+      } catch (err) {
+        console.warn('Failed to parse saved state:', err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('Storage full. Try smaller images.', 'error');
+      }
+    }
+
+    function compressImage(file, maxW = 720, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =====================================================================
+       HEADLINE & THEME MANAGEMENT
+       ===================================================================== */
+    function renderSiteHeadline() {
+      const headline = (appState.siteHeadline || 'USY US').trim() || 'USY US';
+      document.getElementById('site-main-headline').textContent = headline;
+      document.getElementById('footer-brand-name').textContent = headline;
+      document.title = `${headline} · VIP & Gaming Hub`;
+    }
+
+    function saveSiteHeadlineFromOwner() {
+      if (!isOwnerUnlocked) {
+        openOwnerLoginModal();
+        return;
+      }
+      const nextTitle = document.getElementById('owner-headline-input').value.trim();
+      if (!nextTitle) {
+        showToast('Please enter a valid headline.', 'error');
+        return;
+      }
+      appState.siteHeadline = nextTitle;
+      saveState();
+      renderSiteHeadline();
+      showToast('Main site headline updated live!');
+    }
+
+    function setSiteTheme(themeName) {
+      const valid = ['cyber', 'royal', 'neon', 'cat'];
+      const chosen = valid.includes(themeName) ? themeName : 'cyber';
+      appState.theme = chosen;
+      document.body.setAttribute('data-theme', chosen);
+      saveState();
+
+      document.querySelectorAll('.theme-pill').forEach((btn) => {
+        const active = btn.dataset.themeBtn === chosen;
+        btn.classList.toggle('theme-accent-bg', active);
+        btn.classList.toggle('shadow', active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+    }
+
+    /* =====================================================================
+       TOASTS, MODALS & OWNER SESSION
+       ===================================================================== */
+    function showToast(message, variant = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      div.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold text-center fade-in ${
+        variant === 'error'
+          ? 'bg-red-950/95 border-red-500 text-red-200'
+          : 'bg-slate-900/95 border-sky-400 text-sky-100'
+      }`;
+      div.textContent = message;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 250);
+      }, 2800);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    let brandTaps = 0;
+    let brandTapTimer = null;
+    function handleBrandTap() {
+      brandTaps++;
+      clearTimeout(brandTapTimer);
+      if (brandTaps >= 3) {
+        brandTaps = 0;
+        if (isOwnerUnlocked) openOwnerPanel();
+        else openOwnerLoginModal();
+      } else {
+        brandTapTimer = setTimeout(() => { brandTaps = 0; }, 900);
+      }
+    }
+
+    function updateOwnerHeaderUI() {
+      const btn = document.getElementById('header-owner-btn');
+      if (isOwnerUnlocked) {
+        btn.textContent = 'Owner Panel';
+        btn.classList.add('theme-accent-bg');
+        btn.classList.remove('bg-slate-800/90', 'text-slate-100');
+      } else {
+        btn.textContent = 'Owner Login';
+        btn.classList.remove('theme-accent-bg');
+        btn.classList.add('bg-slate-800/90', 'text-slate-100');
+      }
+    }
+
+    function handleOwnerHeaderBtn() {
+      if (isOwnerUnlocked) openOwnerPanel();
+      else openOwnerLoginModal();
+    }
+
+    function lockOwnerSession() {
+      isOwnerUnlocked = false;
+      updateOwnerHeaderUI();
+      closeModal('owner-panel-modal');
+      showToast('Owner session locked.');
+    }
+
+    function logoutOwnerSession() {
+      isOwnerUnlocked = false;
+      updateOwnerHeaderUI();
+      closeModal('owner-panel-modal');
+      showToast('Logged out from Owner session.');
+    }
+
+    /* =====================================================================
+       1. USY GAMING ZONE 10-SLIDE BANNER
+       ===================================================================== */
+    function renderHeroSlides() {
+      const slides = appState.heroSlides && appState.heroSlides.length ? appState.heroSlides : DEFAULT_SLIDES;
+      if (heroIdx >= slides.length) heroIdx = 0;
+
+      document.getElementById('hero-slides-container').innerHTML = slides.map((s, i) => `
+        <div class="absolute inset-0 transition-opacity duration-700 ${i === heroIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'}">
+          <img src="${s.url}" alt="${s.title}" class="w-full h-full object-cover" />
+        </div>
+      `).join('');
+
+      document.getElementById('hero-banner-title').textContent = slides[heroIdx].title || 'USY Gaming Zone';
+      document.getElementById('hero-banner-subtitle').textContent = slides[heroIdx].subtitle || '';
+      document.getElementById('hero-slide-counter').textContent = `${heroIdx + 1} / ${slides.length}`;
+    }
+
+    function nextHeroSlide() {
+      const len = (appState.heroSlides || DEFAULT_SLIDES).length;
+      heroIdx = (heroIdx + 1) % len;
+      renderHeroSlides();
+      restartHeroTimer();
+    }
+
+    function prevHeroSlide() {
+      const len = (appState.heroSlides || DEFAULT_SLIDES).length;
+      heroIdx = (heroIdx - 1 + len) % len;
+      renderHeroSlides();
+      restartHeroTimer();
+    }
+
+    function restartHeroTimer() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        const len = (appState.heroSlides || DEFAULT_SLIDES).length;
+        if (len > 0) {
+          heroIdx = (heroIdx + 1) % len;
+          renderHeroSlides();
+        }
+      }, 3200);
+    }
+
+    /* =====================================================================
+       2. FREE GAMES (PLAYABLE MINI-GAMES + OWNER GAMES)
+       ===================================================================== */
+    function renderFreeGames() {
+      const miniGames = [
+        { id: 'aviator', name: 'Aviator Crash', badge: 'MINI-GAME', img: createBannerSvg('AVIATOR CRASH', 'CASH OUT BEFORE FLY AWAY', '#1e1b4b', '#080f1e', '✈️') },
+        { id: 'mines', name: 'Lucky Mines', badge: 'MINI-GAME', img: createBannerSvg('LUCKY MINES', 'FIND GEMS · DODGE BOMBS', '#064e3b', '#080f1e', '💎') },
+        { id: 'color', name: 'Color Prediction', badge: 'MINI-GAME', img: createBannerSvg('COLOR PREDICT', 'RED · VIOLET · GREEN', '#7f1d1d', '#080f1e', '🎯') }
+      ];
+
+      const miniHtml = miniGames.map((g) => `
+        <div class="theme-card cat-card-border rounded-2xl overflow-hidden shadow-lg flex flex-col">
+          <div class="relative h-44 bg-slate-950 overflow-hidden">
+            <img src="${g.img}" alt="${g.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 font-extrabold text-[10px] uppercase">
+              ${g.badge}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <h3 class="font-bold text-base truncate">${g.name}</h3>
+            <button type="button" onclick="launchMiniGame('${g.id}')"
+              class="w-full py-2.5 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95">
+              Play Now
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      const customHtml = (appState.customFreeGames || []).map((g) => `
+        <div class="theme-card cat-card-border rounded-2xl overflow-hidden shadow-lg flex flex-col">
+          <div class="relative h-44 bg-slate-950 overflow-hidden">
+            <img src="${g.photo}" alt="${g.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 font-extrabold text-[10px] uppercase">
+              OWNER GAME
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <h3 class="font-bold text-base truncate">${g.name}</h3>
+            <a href="${g.link}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm text-center shadow transition">
+              Launch Game
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('free-games-grid').innerHTML = miniHtml + customHtml;
+    }
+
+    let avTimer = null;
+    let avMult = 1.0;
+    let avCrash = 2.4;
+    let avActive = false;
+
+    function launchMiniGame(gameId) {
+      clearInterval(avTimer);
+      avActive = false;
+      const body = document.getElementById('mg-body');
+
+      if (gameId === 'aviator') {
+        document.getElementById('mg-title').textContent = 'Aviator Crash';
+        body.innerHTML = `
+          <div class="text-center space-y-4">
+            <div class="h-32 rounded-2xl bg-slate-950 border border-white/10 flex flex-col items-center justify-center">
+              <div class="text-3xl">✈️</div>
+              <div id="av-val" class="font-gaming font-black text-3xl text-sky-400 mt-1">1.00x</div>
+              <div id="av-msg" class="text-xs text-slate-400 mt-1">Press Start to fly</div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="startAviator()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+                Start
+              </button>
+              <button type="button" onclick="cashOutAviator()" class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs">
+                Cash Out
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (gameId === 'mines') {
+        document.getElementById('mg-title').textContent = 'Lucky Mines';
+        const bombs = new Set();
+        while (bombs.size < 3) bombs.add(Math.floor(Math.random() * 16));
+        window._bombs = bombs;
+        window._minesDone = false;
+        window._gems = 0;
+
+        let tiles = '';
+        for (let i = 0; i < 16; i++) {
+          tiles += `<button type="button" onclick="pickMineTile(this, ${i})" class="h-12 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 font-bold text-base">?</button>`;
+        }
+        body.innerHTML = `
+          <div class="space-y-3 text-center">
+            <div class="flex justify-between text-xs font-bold">
+              <span id="gem-count" class="text-emerald-400">Gems: 0</span>
+              <span class="text-red-400">Bombs: 3</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">${tiles}</div>
+            <button type="button" onclick="launchMiniGame('mines')" class="w-full py-2 rounded-xl theme-accent-bg font-bold text-xs">
+              New Round
+            </button>
+          </div>
+        `;
+      } else {
+        document.getElementById('mg-title').textContent = 'Color Prediction';
+        body.innerHTML = `
+          <div class="space-y-4 text-center">
+            <div id="cp-out" class="h-24 rounded-2xl bg-slate-950 border border-white/10 flex flex-col items-center justify-center px-3">
+              <span class="text-xs text-slate-400">Choose RED, VIOLET, or GREEN</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="runColorPredict('RED')" class="py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs">RED</button>
+              <button type="button" onclick="runColorPredict('VIOLET')" class="py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs">VIOLET</button>
+              <button type="button" onclick="runColorPredict('GREEN')" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">GREEN</button>
+            </div>
+          </div>
+        `;
+      }
+      openModal('minigame-modal');
+    }
+
+    function closeMiniGameModal() {
+      clearInterval(avTimer);
+      avActive = false;
+      closeModal('minigame-modal');
+    }
+
+    function startAviator() {
+      if (avActive) return;
+      clearInterval(avTimer);
+      avMult = 1.0;
+      avCrash = +(1.2 + Math.random() * 4.2).toFixed(2);
+      avActive = true;
+      document.getElementById('av-val').className = 'font-gaming font-black text-3xl text-sky-400 mt-1';
+      document.getElementById('av-msg').textContent = 'Multiplier rising...';
+
+      avTimer = setInterval(() => {
+        avMult = +(avMult + 0.08).toFixed(2);
+        document.getElementById('av-val').textContent = avMult.toFixed(2) + 'x';
+        if (avMult >= avCrash) {
+          clearInterval(avTimer);
+          avActive = false;
+          document.getElementById('av-val').className = 'font-gaming font-black text-3xl text-red-500 mt-1';
+          document.getElementById('av-msg').textContent = `Crashed at ${avCrash}x!`;
+        }
+      }, 120);
+    }
+
+    function cashOutAviator() {
+      if (!avActive) return;
+      clearInterval(avTimer);
+      avActive = false;
+      document.getElementById('av-val').className = 'font-gaming font-black text-3xl text-emerald-400 mt-1';
+      document.getElementById('av-msg').textContent = `Cashed out at ${avMult.toFixed(2)}x!`;
+    }
+
+    function pickMineTile(btn, idx) {
+      if (window._minesDone || btn.dataset.done) return;
+      btn.dataset.done = '1';
+      if (window._bombs.has(idx)) {
+        window._minesDone = true;
+        btn.textContent = '💣';
+        btn.classList.add('bg-red-600');
+        showToast('Hit a bomb!', 'error');
+      } else {
+        window._gems++;
+        btn.textContent = '💎';
+        btn.classList.add('bg-emerald-600');
+        document.getElementById('gem-count').textContent = `Gems: ${window._gems}`;
+      }
+    }
+
+    function runColorPredict(pick) {
+      const pool = ['RED', 'GREEN', 'VIOLET'];
+      const draw = pool[Math.floor(Math.random() * pool.length)];
+      const match = pick === draw;
+      document.getElementById('cp-out').innerHTML = `
+        <div class="font-gaming font-black text-lg ${match ? 'text-emerald-400' : 'text-red-400'}">Outcome: ${draw}</div>
+        <div class="text-xs text-slate-300 mt-0.5">${match ? `Nice win! You picked ${pick}` : `Picked ${pick} · Try again`}</div>
+      `;
+    }
+
+    /* =====================================================================
+       3. VIP GROUPS (LARGE WIDE CARDS, 7-STAR GOLD, SHARE BUTTON, NO OUTER DELETE)
+       ===================================================================== */
+    function renderSevenStarsHtml(count, cls = 'text-xl sm:text-2xl') {
+      const n = Math.max(0, Math.min(7, Number(count) || 0));
+      let html = '';
+      for (let i = 1; i <= 7; i++) {
+        html += i <= n
+          ? `<i class="fa-solid fa-star gold-star-active ${cls}"></i>`
+          : `<i class="fa-regular fa-star gold-star-inactive ${cls}"></i>`;
+      }
+      return html;
+    }
+
+    function renderVipGroups() {
+      const sorted = [...appState.vipGroups].sort((a, b) => {
+        if (b.stars !== a.stars) return b.stars - a.stars;
+        return b.joiningFee - a.joiningFee;
+      });
+
+      const container = document.getElementById('vip-groups-list');
+      if (!sorted.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 theme-subtext text-sm">No VIP groups available yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map((group) => {
+        if (vipSlideIdx[group.id] === undefined) vipSlideIdx[group.id] = 0;
+        const slides = group.slides && group.slides.length ? group.slides : [createBannerSvg(group.name, 'VIP CLUB', '#1e1b4b', '#080f1e', '👑')];
+        const activeIdx = vipSlideIdx[group.id] % slides.length;
+
+        const imgsHtml = slides.map((url, idx) => `
+          <img src="${url}" alt="${group.name}" data-grp-img="${group.id}"
+            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${idx === activeIdx ? 'opacity-100' : 'opacity-0'}" />
+        `).join('');
+
+        return `
+          <article onclick="openVipEntryGate('${group.id}')"
+            class="cursor-pointer theme-card cat-card-border rounded-3xl overflow-hidden shadow-2xl hover:scale-[1.006] transition flex flex-col">
+            <div class="relative w-full h-[360px] sm:h-[400px] bg-slate-950 overflow-hidden">
+              ${imgsHtml}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/55"></div>
+
+              <!-- Top Badges: Charge %, Kept Badge & Joining Fee (No outer Delete button) -->
+              <div class="absolute top-4 inset-x-4 z-10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3.5 py-1.5 rounded-xl bg-black/80 border border-sky-400/40 text-sky-300 font-bold text-xs sm:text-sm">
+                    Charge: ${group.chargePercent}%
+                  </span>
+                  ${group.featured ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-[11px] uppercase">Kept</span>` : ''}
+                </div>
+
+                <span class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
+                  ₹${Number(group.joiningFee).toLocaleString('en-IN')}
+                </span>
+              </div>
+
+              <!-- Bottom Overlay: Group Name + Glowing 7-Star Gold Rating -->
+              <div class="absolute bottom-4 inset-x-4 z-10 space-y-2.5">
+                <h3 class="font-gaming font-extrabold text-xl sm:text-2xl text-white truncate">
+                  ${group.name}
+                </h3>
+                <div class="inline-flex items-center gap-2 bg-black/80 border-2 border-yellow-400/70 px-4 py-2 rounded-2xl shadow-lg">
+                  ${renderSevenStarsHtml(group.stars, 'text-xl sm:text-2xl')}
+                  <span class="ml-1 text-xs sm:text-sm font-extrabold text-yellow-300">${group.stars}/7 ★</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer: Admin Info + Share & Join Buttons -->
+            <div class="px-4 py-3.5 flex items-center justify-between gap-3 border-t border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${group.adminPhoto}" alt="${group.adminName}" class="w-10 h-10 rounded-full object-cover border border-yellow-400/70 shrink-0" />
+                <div class="truncate">
+                  <div class="text-[10px] uppercase tracking-wider theme-subtext">Admin</div>
+                  <div class="text-xs sm:text-sm font-bold truncate">${group.adminName}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                <button type="button" onclick="openShareGroupModal('${group.id}')" title="Share Group"
+                  class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-100 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+                  <i class="fa-solid fa-share-nodes"></i>
+                  <span>Share</span>
+                </button>
+                <button type="button" onclick="openVipEntryGate('${group.id}')"
+                  class="px-4 py-2 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                  Join
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function startVipSlideRotation() {
+      clearInterval(vipTimer);
+      vipTimer = setInterval(() => {
+        appState.vipGroups.forEach((g) => {
+          if (!g.slides || g.slides.length <= 1) return;
+          vipSlideIdx[g.id] = ((vipSlideIdx[g.id] || 0) + 1) % g.slides.length;
+          const imgs = document.querySelectorAll(`img[data-grp-img="${g.id}"]`);
+          imgs.forEach((el, idx) => {
+            el.classList.toggle('opacity-100', idx === vipSlideIdx[g.id]);
+            el.classList.toggle('opacity-0', idx !== vipSlideIdx[g.id]);
+          });
+        });
+      }, 3200);
+    }
+
+    /* =====================================================================
+       GROUP SHARE FEATURE (NATIVE SHARE, WHATSAPP, COPY LINK FALLBACK)
+       ===================================================================== */
+    let activeShareGroup = null;
+
+    function buildGroupShareUrl(groupId) {
+      try {
+        const base = window.location.href.split('#')[0];
+        return `${base}#vip-groups-section?group=${encodeURIComponent(groupId)}`;
+      } catch (e) {
+        return `#vip-groups-section`;
+      }
+    }
+
+    function buildGroupShareMessage(group) {
+      const headline = (appState.siteHeadline || 'USY US').trim();
+      const url = buildGroupShareUrl(group.id);
+      return `Join ${group.name} (${group.stars}/7 ★ · Fee ₹${group.joiningFee}) on ${headline} Gaming Hub: ${url}`;
+    }
+
+    function openShareGroupModal(groupId) {
+      const group = appState.vipGroups.find((g) => g.id === groupId);
+      if (!group) return;
+      activeShareGroup = group;
+
+      const shareUrl = buildGroupShareUrl(group.id);
+      const shareText = buildGroupShareMessage(group);
+
+      document.getElementById('share-group-title').textContent = group.name;
+      document.getElementById('share-group-meta').textContent = `${group.stars}/7 ★ · Admin: ${group.adminName} · Joining Fee: ₹${group.joiningFee}`;
+      document.getElementById('share-group-link-input').value = shareUrl;
+      document.getElementById('share-whatsapp-anchor').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+      openModal('share-group-modal');
+    }
+
+    function copyShareGroupLink() {
+      const input = document.getElementById('share-group-link-input');
+      if (!input) return;
+      const textToCopy = activeShareGroup ? buildGroupShareMessage(activeShareGroup) : input.value;
+      input.value = textToCopy;
+      input.select();
+      input.setSelectionRange(0, textToCopy.length);
+
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast('Group invite & link copied!');
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy)
+          .then(() => showToast('Group invite & link copied!'))
+          .catch(() => showToast('Select and copy the link from the box.', 'error'));
+      } else {
+        showToast('Select and copy the link from the box.', 'error');
+      }
+    }
+
+    function triggerNativeShareForModal() {
+      if (!activeShareGroup) return;
+      const shareUrl = buildGroupShareUrl(activeShareGroup.id);
+      const shareText = buildGroupShareMessage(activeShareGroup);
+
+      if (navigator.share) {
+        navigator.share({
+          title: `${activeShareGroup.name} · ${appState.siteHeadline}`,
+          text: shareText,
+          url: shareUrl
+        }).then(() => showToast('Shared successfully!')).catch(() => {
+          copyShareGroupLink();
+        });
+      } else {
+        copyShareGroupLink();
+      }
+    }
+
+    /* =====================================================================
+       4. REGISTER A GROUP & OWNER UTR APPROVAL FLOW
+       ===================================================================== */
+    let stagedGroupRegistration = null;
+
+    async function buildGroupPayloadFromForm() {
+      const name = document.getElementById('reg-group-name').value.trim();
+      const adminName = document.getElementById('reg-admin-name').value.trim();
+      const joiningFee = parseInt(document.getElementById('reg-joining-fee').value, 10) || 500;
+      const chargePercent = parseInt(document.getElementById('reg-charge-percent').value, 10) || 5;
+      const adminLoginPassword = document.getElementById('reg-admin-login-pass').value.trim();
+      const adminBypassPassword = document.getElementById('reg-admin-bypass-pass').value.trim();
+      const whatsappLink = document.getElementById('reg-whatsapp-link').value.trim() || 'https://chat.whatsapp.com/';
+      const description = document.getElementById('reg-group-desc').value.trim();
+
+      if (!name || !adminName || !adminLoginPassword || !adminBypassPassword) {
+        showToast('Please fill all required group & admin fields.', 'error');
+        return null;
+      }
+
+      let adminPhoto = createAvatarSvg(adminName.slice(0, 2).toUpperCase(), '#1e293b');
+      const photoFile = document.getElementById('reg-admin-photo').files[0];
+      if (photoFile) adminPhoto = await compressImage(photoFile, 280, 0.78);
+
+      let adminQr = generateDefaultQrSvg();
+      const qrFile = document.getElementById('reg-admin-qr').files[0];
+      if (qrFile) adminQr = await compressImage(qrFile, 360, 0.8);
+
+      const slides = [];
+      const files = Array.from(document.getElementById('reg-group-photos').files || []).slice(0, 6);
+      for (const f of files) {
+        slides.push(await compressImage(f, 750, 0.75));
+      }
+
+      const urlText = document.getElementById('reg-group-photo-urls').value.trim();
+      if (urlText) {
+        urlText.split(',').map((u) => u.trim()).filter(Boolean).forEach((u) => {
+          if (slides.length < 6) slides.push(u);
+        });
+      }
+
+      if (!slides.length) {
+        slides.push(createBannerSvg(name.toUpperCase(), 'VIP GAMING CLUB', '#312e81', '#080f1e', '👑'));
+      }
+
+      return {
+        id: 'vip-' + Date.now(),
+        name: name.toUpperCase(),
+        chargePercent,
+        joiningFee,
+        stars: 0,
+        featured: false,
+        adminName,
+        adminPhoto,
+        adminLoginPassword,
+        adminBypassPassword,
+        adminQr,
+        whatsappLink,
+        description,
+        slides,
+        members: [{ name: `${adminName} (Admin)`, isAdmin: true }]
+      };
+    }
+
+    async function initiateRegisterOwnerPayment() {
+      const payload = await buildGroupPayloadFromForm();
+      if (!payload) return;
+      stagedGroupRegistration = payload;
+      document.getElementById('reg-modal-owner-qr').src = appState.ownerQr;
+      document.getElementById('reg-modal-owner-upi').textContent = appState.ownerUpi;
+      document.getElementById('reg-payment-utr').value = '';
+      openModal('register-payment-modal');
+    }
+
+    function submitGroupRegistrationForOwnerApproval() {
+      if (!stagedGroupRegistration) return;
+      const utr = document.getElementById('reg-payment-utr').value.trim();
+      if (!utr || utr.length < 4) {
+        showToast('Enter a valid UTR / Transaction ID.', 'error');
+        return;
+      }
+
+      appState.pendingGroupRegistrations.push({
+        requestId: 'grp-req-' + Date.now(),
+        utr,
+        groupData: stagedGroupRegistration
+      });
+      stagedGroupRegistration = null;
+      saveState();
+      updatePendingBadge();
+      document.getElementById('register-group-form').reset();
+      closeModal('register-payment-modal');
+      showToast('Submitted UTR for Owner approval!');
+    }
+
+    async function approveRegistrationViaOwnerBypass() {
+      const pass = document.getElementById('reg-owner-bypass-field').value.trim();
+      if (pass !== appState.ownerPassword) {
+        showToast('Invalid Owner password.', 'error');
+        return;
+      }
+      const payload = await buildGroupPayloadFromForm();
+      if (!payload) return;
+      appState.vipGroups.push(payload);
+      saveState();
+      renderVipGroups();
+      document.getElementById('register-group-form').reset();
+      document.getElementById('reg-owner-bypass-field').value = '';
+      showToast('VIP Group published by Owner!');
+    }
+
+    /* =====================================================================
+       VIP GROUP ENTRY GATE, ROOM & STRICT OWNER-APPROVED STAR REQUESTS
+       ===================================================================== */
+    let activeGateGroupId = null;
+    let activeRoomGroupId = null;
+    let roomAdminUnlocked = false;
+
+    function openVipEntryGate(groupId) {
+      const group = appState.vipGroups.find((g) => g.id === groupId);
+      if (!group) return;
+      activeGateGroupId = groupId;
+      document.getElementById('entry-modal-group-name').textContent = group.name;
+      document.getElementById('entry-modal-fee').textContent = `₹${Number(group.joiningFee).toLocaleString('en-IN')}`;
+      document.getElementById('entry-modal-owner-qr').src = appState.ownerQr;
+      document.getElementById('entry-modal-owner-upi').textContent = appState.ownerUpi;
+      document.getElementById('entry-player-name').value = '';
+      document.getElementById('entry-payment-utr').value = '';
+      document.getElementById('entry-bypass-pass-input').value = '';
+      openModal('vip-entry-modal');
+    }
+
+    function confirmEntryPaymentAndUnlock() {
+      const group = appState.vipGroups.find((g) => g.id === activeGateGroupId);
+      if (!group) return;
+      const memberName = document.getElementById('entry-player-name').value.trim();
+      const utr = document.getElementById('entry-payment-utr').value.trim();
+      if (!memberName || !utr || utr.length < 4) {
+        showToast('Enter your name and a valid UTR ID.', 'error');
+        return;
+      }
+      group.members.push({ name: `${memberName} (UTR: ${utr})`, isAdmin: false });
+      saveState();
+      closeModal('vip-entry-modal');
+      openInsideVipRoom(group.id, false);
+    }
+
+    function verifyEntryBypassPassword() {
+      const group = appState.vipGroups.find((g) => g.id === activeGateGroupId);
+      if (!group) return;
+      const entered = document.getElementById('entry-bypass-pass-input').value.trim();
+      if (entered === group.adminBypassPassword || entered === appState.ownerPassword) {
+        closeModal('vip-entry-modal');
+        openInsideVipRoom(group.id, false);
+      } else {
+        showToast('Incorrect Admin Bypass Password.', 'error');
+      }
+    }
+
+    function openInsideVipRoom(groupId, unlockAdmin = false) {
+      activeRoomGroupId = groupId;
+      roomAdminUnlocked = unlockAdmin;
+      document.getElementById('inside-admin-login-input').value = '';
+      renderInsideRoomUI();
+      openModal('inside-vip-modal');
+    }
+
+    function renderInsideRoomUI() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group) return;
+
+      document.getElementById('inside-group-name').textContent = group.name;
+      document.getElementById('inside-group-desc').textContent = group.description || '';
+      document.getElementById('inside-admin-avatar').src = group.adminPhoto;
+      document.getElementById('inside-admin-name').textContent = group.adminName;
+      document.getElementById('inside-stars-row').innerHTML = `
+        ${renderSevenStarsHtml(group.stars, 'text-lg sm:text-xl')}
+        <span class="ml-1 text-xs font-extrabold text-yellow-300">${group.stars}/7 ★</span>
+      `;
+      document.getElementById('inside-wa-btn').href = group.whatsappLink || '#';
+      document.getElementById('inside-admin-qr-display').src = group.adminQr || generateDefaultQrSvg();
+
+      const adminEntry = group.members.find((m) => m.isAdmin) || { name: `${group.adminName} (Admin)`, isAdmin: true };
+      const others = group.members.filter((m) => !m.isAdmin);
+      const list = [adminEntry, ...others];
+
+      document.getElementById('inside-members-total').textContent = `${list.length} Members`;
+      document.getElementById('inside-members-container').innerHTML = list.map((m, i) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl ${i === 0 ? 'bg-yellow-400/15 border border-yellow-400/40' : 'bg-black/30'}">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-lg ${i === 0 ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-slate-300'} font-bold text-xs flex items-center justify-center shrink-0">
+              ${i + 1}
+            </span>
+            <span class="text-xs sm:text-sm font-semibold truncate">${m.name}</span>
+          </div>
+          ${roomAdminUnlocked && i > 0 ? `<button type="button" onclick="removeRoomMember(${i})" class="px-2 py-1 rounded bg-red-500/20 text-red-300 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+        </div>
+      `).join('');
+
+      const dash = document.getElementById('inside-admin-dashboard');
+      const loginBar = document.getElementById('inside-admin-login-bar');
+
+      if (roomAdminUnlocked) {
+        loginBar.classList.add('hidden');
+        dash.classList.remove('hidden');
+        document.getElementById('edit-inside-admin-name').value = group.adminName;
+        document.getElementById('edit-inside-wa-link').value = group.whatsappLink;
+        document.getElementById('edit-inside-login-pass').value = group.adminLoginPassword;
+        document.getElementById('edit-inside-bypass-pass').value = group.adminBypassPassword;
+        document.getElementById('inside-star-badge').textContent = `Current: ${group.stars} / 7 ★`;
+        buildStarRequestOptions(group.stars);
+
+        const pending = (appState.pendingStarUpgrades || []).some((r) => r.groupId === group.id);
+        document.getElementById('inside-star-pending-notice').classList.toggle('hidden', !pending);
+      } else {
+        loginBar.classList.remove('hidden');
+        dash.classList.add('hidden');
+      }
+    }
+
+    function authenticateInsideGroupAdmin() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group) return;
+      const pass = document.getElementById('inside-admin-login-input').value.trim();
+      if (pass === group.adminLoginPassword || pass === appState.ownerPassword) {
+        roomAdminUnlocked = true;
+        renderInsideRoomUI();
+        showToast('Group Admin Panel unlocked.');
+      } else {
+        showToast('Incorrect Admin Login Password.', 'error');
+      }
+    }
+
+    function saveInsideAdminChanges() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group || !roomAdminUnlocked) return;
+      const newName = document.getElementById('edit-inside-admin-name').value.trim();
+      const newWa = document.getElementById('edit-inside-wa-link').value.trim();
+      const newLogin = document.getElementById('edit-inside-login-pass').value.trim();
+      const newBypass = document.getElementById('edit-inside-bypass-pass').value.trim();
+
+      if (newName) {
+        group.adminName = newName;
+        const adm = group.members.find((m) => m.isAdmin);
+        if (adm) adm.name = `${newName} (Admin)`;
+      }
+      if (newWa) group.whatsappLink = newWa;
+      if (newLogin) group.adminLoginPassword = newLogin;
+      if (newBypass) group.adminBypassPassword = newBypass;
+
+      saveState();
+      renderVipGroups();
+      renderInsideRoomUI();
+      showToast('Admin details saved.');
+    }
+
+    async function handleInsideAdminPhotoChange(e) {
+      const file = e.target.files[0];
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!file || !group || !roomAdminUnlocked) return;
+      group.adminPhoto = await compressImage(file, 280, 0.78);
+      saveState();
+      renderVipGroups();
+      renderInsideRoomUI();
+      showToast('Admin photo updated.');
+    }
+
+    async function handleInsideAdminQrChange(e) {
+      const file = e.target.files[0];
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!file || !group || !roomAdminUnlocked) return;
+      group.adminQr = await compressImage(file, 360, 0.8);
+      saveState();
+      renderInsideRoomUI();
+      showToast('Admin QR updated.');
+    }
+
+    function addInsideGroupMember() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group || !roomAdminUnlocked) return;
+      const input = document.getElementById('inside-new-member-input');
+      const val = input.value.trim();
+      if (!val) return;
+      group.members.push({ name: val, isAdmin: false });
+      input.value = '';
+      saveState();
+      renderInsideRoomUI();
+      showToast('Member added.');
+    }
+
+    function removeRoomMember(idx) {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group || !roomAdminUnlocked || idx <= 0) return;
+      const others = group.members.filter((m) => !m.isAdmin);
+      const target = others[idx - 1];
+      if (!target) return;
+      group.members = group.members.filter((m) => m !== target);
+      saveState();
+      renderInsideRoomUI();
+      showToast('Member removed.');
+    }
+
+    function buildStarRequestOptions(currentStars) {
+      const sel = document.getElementById('inside-star-target-select');
+      document.getElementById('inside-star-qr-payment-box').classList.add('hidden');
+      if (currentStars >= 7) {
+        sel.innerHTML = `<option value="7">Max 7 Stars ★</option>`;
+        document.getElementById('inside-star-cost-text').textContent = 'Max 7★';
+        return;
+      }
+      let opts = '';
+      for (let s = currentStars + 1; s <= 7; s++) {
+        opts += `<option value="${s}">${s} Stars (+${s - currentStars}★ = ₹${((s - currentStars) * 1000).toLocaleString('en-IN')})</option>`;
+      }
+      sel.innerHTML = opts;
+      updateInsideStarCostPreview();
+    }
+
+    function updateInsideStarCostPreview() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group || group.stars >= 7) return;
+      const target = parseInt(document.getElementById('inside-star-target-select').value, 10);
+      const cost = Math.max(1000, (target - group.stars) * 1000);
+      document.getElementById('inside-star-cost-text').textContent = `Cost: ₹${cost.toLocaleString('en-IN')}`;
+      document.getElementById('inside-star-exact-amount').textContent = `₹${cost.toLocaleString('en-IN')}`;
+    }
+
+    function revealInsideStarPaymentBox() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group || group.stars >= 7) {
+        showToast('Already at 7 Gold Stars.');
+        return;
+      }
+      document.getElementById('inside-star-owner-qr').src = appState.ownerQr;
+      document.getElementById('inside-star-utr-input').value = '';
+      updateInsideStarCostPreview();
+      document.getElementById('inside-star-qr-payment-box').classList.remove('hidden');
+    }
+
+    function submitStarUpgradeRequestToOwner() {
+      const group = appState.vipGroups.find((g) => g.id === activeRoomGroupId);
+      if (!group || !roomAdminUnlocked) return;
+      const toStars = parseInt(document.getElementById('inside-star-target-select').value, 10);
+      const utr = document.getElementById('inside-star-utr-input').value.trim();
+
+      if (!utr || utr.length < 4) {
+        showToast('Enter a valid UTR reference ID.', 'error');
+        return;
+      }
+
+      if (toStars > group.stars && toStars <= 7) {
+        appState.pendingStarUpgrades.push({
+          requestId: 'star-req-' + Date.now(),
+          groupId: group.id,
+          groupName: group.name,
+          adminName: group.adminName,
+          fromStars: group.stars,
+          toStars,
+          amount: (toStars - group.stars) * 1000,
+          utr
+        });
+        saveState();
+        updatePendingBadge();
+        renderInsideRoomUI();
+        showToast('UTR added to Owner Pending Approvals. Stars change only after Owner approval.');
+      }
+    }
+
+    /* =====================================================================
+       5. OWNER MASTER DASHBOARD (PASSWORD 77)
+       ===================================================================== */
+    function openOwnerLoginModal() {
+      document.getElementById('owner-login-password-input').value = '';
+      openModal('owner-login-modal');
+    }
+
+    function submitOwnerLoginForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('owner-login-password-input').value.trim();
+      if (input === appState.ownerPassword) {
+        isOwnerUnlocked = true;
+        updateOwnerHeaderUI();
+        closeModal('owner-login-modal');
+        openOwnerPanel();
+        showToast('Owner Master Dashboard unlocked.');
+      } else {
+        showToast('Invalid Owner password.', 'error');
+      }
+    }
+
+    function updatePendingBadge() {
+      const count = (appState.pendingGroupRegistrations?.length || 0) + (appState.pendingStarUpgrades?.length || 0);
+      const el = document.getElementById('pending-badge-count');
+      if (el) el.textContent = count;
+    }
+
+    function openOwnerPanel() {
+      if (!isOwnerUnlocked) {
+        openOwnerLoginModal();
+        return;
+      }
+      document.getElementById('owner-headline-input').value = appState.siteHeadline || 'USY US';
+      refreshOwnerPanel();
+      switchOwnerPanelTab('op-tab-vip');
+      openModal('owner-panel-modal');
+    }
+
+    function switchOwnerPanelTab(tabId) {
+      document.querySelectorAll('.op-tab-content').forEach((el) => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.op-tab-btn').forEach((btn) => {
+        btn.classList.remove('theme-accent-bg');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      const active = document.getElementById('btn-' + tabId);
+      if (active) {
+        active.classList.remove('bg-slate-800', 'text-slate-300');
+        active.classList.add('theme-accent-bg');
+      }
+    }
+
+    function refreshOwnerPanel() {
+      updatePendingBadge();
+
+      document.getElementById('owner-vip-table-body').innerHTML = appState.vipGroups.map((g) => `
+        <tr class="hover:bg-white/5">
+          <td class="py-3 px-4">
+            <div class="font-bold flex items-center gap-1.5">
+              <span>${g.name}</span>
+              ${g.featured ? '<span class="px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-300 text-[10px]">KEPT</span>' : ''}
+            </div>
+            <div class="text-[11px] theme-subtext">Admin: ${g.adminName}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="font-bold text-yellow-400">₹${Number(g.joiningFee).toLocaleString('en-IN')}</div>
+            <div class="text-[11px] theme-subtext">${g.chargePercent}% charge</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="inline-flex items-center gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-xl border border-yellow-400/40">
+              <button type="button" onclick="ownerAdjustStars('${g.id}', -1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-red-500/30 font-bold text-xs">-</button>
+              <span class="px-2 font-extrabold text-yellow-300">${g.stars} / 7 ★</span>
+              <button type="button" onclick="ownerAdjustStars('${g.id}', 1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-emerald-500/30 font-bold text-xs">+</button>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="ownerToggleKeep('${g.id}')"
+              class="px-2.5 py-1.5 rounded-lg ${g.featured ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'} font-bold text-xs">
+              ${g.featured ? 'Kept' : 'Keep'}
+            </button>
+            <button type="button" onclick="ownerDeleteGroup('${g.id}')"
+              class="px-3 py-1.5 rounded-lg bg-red-600/25 hover:bg-red-600/45 text-red-300 font-bold text-xs">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      const starReqs = appState.pendingStarUpgrades || [];
+      document.getElementById('owner-pending-stars-list').innerHTML = starReqs.length
+        ? starReqs.map((r) => `
+            <div class="bg-black/35 border border-yellow-400/35 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div>
+                <div class="font-bold text-yellow-300">${r.groupName} (${r.adminName})</div>
+                <div class="theme-subtext mt-0.5">
+                  ${r.fromStars}★ → ${r.toStars}★ · ₹${Number(r.amount).toLocaleString('en-IN')} · UTR: <span class="font-mono text-white select-all">${r.utr}</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="ownerApproveStarReq('${r.requestId}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">
+                  Approve Stars
+                </button>
+                <button type="button" onclick="ownerRejectStarReq('${r.requestId}')" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-300 font-bold">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="text-xs theme-subtext bg-black/25 p-3.5 rounded-xl">No pending star upgrade UTRs.</div>`;
+
+      const grpReqs = appState.pendingGroupRegistrations || [];
+      document.getElementById('owner-pending-groups-list').innerHTML = grpReqs.length
+        ? grpReqs.map((r) => `
+            <div class="bg-black/35 border border-sky-400/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div>
+                <div class="font-bold text-white">${r.groupData.name} — Admin: ${r.groupData.adminName}</div>
+                <div class="theme-subtext mt-0.5">
+                  Fee: ₹${r.groupData.joiningFee} · UTR: <span class="font-mono text-yellow-400 select-all">${r.utr}</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="ownerApproveGroupReq('${r.requestId}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">
+                  Approve Group
+                </button>
+                <button type="button" onclick="ownerRejectGroupReq('${r.requestId}')" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-300 font-bold">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="text-xs theme-subtext bg-black/25 p-3.5 rounded-xl">No pending group registrations.</div>`;
+
+      document.getElementById('owner-panel-qr-img').src = appState.ownerQr;
+      document.getElementById('owner-panel-upi-input').value = appState.ownerUpi;
+
+      const customGames = appState.customFreeGames || [];
+      document.getElementById('owner-freegames-list').innerHTML = customGames.length
+        ? customGames.map((g) => `
+            <div class="bg-black/30 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="truncate">
+                <div class="text-xs font-bold truncate">${g.name}</div>
+                <div class="text-[10px] theme-subtext truncate">${g.link}</div>
+              </div>
+              <button type="button" onclick="ownerDeleteFreeGame('${g.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          `).join('')
+        : `<div class="col-span-full text-xs theme-subtext">3 built-in mini-games are active. Add custom links above.</div>`;
+    }
+
+    function ownerAdjustStars(groupId, delta) {
+      if (!isOwnerUnlocked) return;
+      const g = appState.vipGroups.find((item) => item.id === groupId);
+      if (!g) return;
+      g.stars = Math.max(0, Math.min(7, g.stars + delta));
+      saveState();
+      renderVipGroups();
+      refreshOwnerPanel();
+      showToast(`${g.name}: ${g.stars}/7 ★`);
+    }
+
+    function ownerToggleKeep(groupId) {
+      if (!isOwnerUnlocked) return;
+      const g = appState.vipGroups.find((item) => item.id === groupId);
+      if (!g) return;
+      g.featured = !g.featured;
+      saveState();
+      renderVipGroups();
+      refreshOwnerPanel();
+      showToast(g.featured ? `Kept ${g.name}` : `Unpinned ${g.name}`);
+    }
+
+    function ownerDeleteGroup(groupId) {
+      if (!isOwnerUnlocked) return;
+      appState.vipGroups = appState.vipGroups.filter((item) => item.id !== groupId);
+      saveState();
+      renderVipGroups();
+      refreshOwnerPanel();
+      showToast('VIP Group deleted by Owner.');
+    }
+
+    function ownerApproveStarReq(reqId) {
+      if (!isOwnerUnlocked) return;
+      const req = appState.pendingStarUpgrades.find((r) => r.requestId === reqId);
+      if (!req) return;
+      const grp = appState.vipGroups.find((g) => g.id === req.groupId);
+      if (grp) grp.stars = Math.max(0, Math.min(7, req.toStars));
+      appState.pendingStarUpgrades = appState.pendingStarUpgrades.filter((r) => r.requestId !== reqId);
+      saveState();
+      renderVipGroups();
+      refreshOwnerPanel();
+      showToast(`Approved ${req.toStars}★ for ${req.groupName}!`);
+    }
+
+    function ownerRejectStarReq(reqId) {
+      if (!isOwnerUnlocked) return;
+      appState.pendingStarUpgrades = appState.pendingStarUpgrades.filter((r) => r.requestId !== reqId);
+      saveState();
+      refreshOwnerPanel();
+      showToast('Star request rejected.');
+    }
+
+    function ownerApproveGroupReq(reqId) {
+      if (!isOwnerUnlocked) return;
+      const req = appState.pendingGroupRegistrations.find((r) => r.requestId === reqId);
+      if (!req) return;
+      appState.vipGroups.push(req.groupData);
+      appState.pendingGroupRegistrations = appState.pendingGroupRegistrations.filter((r) => r.requestId !== reqId);
+      saveState();
+      renderVipGroups();
+      refreshOwnerPanel();
+      showToast(`Published ${req.groupData.name}!`);
+    }
+
+    function ownerRejectGroupReq(reqId) {
+      if (!isOwnerUnlocked) return;
+      appState.pendingGroupRegistrations = appState.pendingGroupRegistrations.filter((r) => r.requestId !== reqId);
+      saveState();
+      refreshOwnerPanel();
+      showToast('Group registration rejected.');
+    }
+
+    async function uploadNewOwnerQr(e) {
+      if (!isOwnerUnlocked) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      appState.ownerQr = await compressImage(file, 420, 0.85);
+      saveState();
+      refreshOwnerPanel();
+      showToast('Owner QR updated.');
+    }
+
+    function saveOwnerUpiSettings() {
+      if (!isOwnerUnlocked) return;
+      const upi = document.getElementById('owner-panel-upi-input').value.trim();
+      if (upi) {
+        appState.ownerUpi = upi;
+        saveState();
+        showToast('Owner UPI ID saved.');
+      }
+    }
+
+    async function ownerAddFreeGame(e) {
+      e.preventDefault();
+      if (!isOwnerUnlocked) return;
+      const name = document.getElementById('owner-fg-name').value.trim();
+      const link = document.getElementById('owner-fg-link').value.trim();
+      const file = document.getElementById('owner-fg-photo').files[0];
+      let photo = createBannerSvg(name.toUpperCase(), 'FREE GAME', '#065f46', '#080f1e', '🎮');
+      if (file) photo = await compressImage(file, 500, 0.75);
+
+      if (!appState.customFreeGames) appState.customFreeGames = [];
+      appState.customFreeGames.unshift({ id: 'fg-' + Date.now(), name, link, photo });
+      saveState();
+      e.target.reset();
+      renderFreeGames();
+      refreshOwnerPanel();
+      showToast('Free game added.');
+    }
+
+    function ownerDeleteFreeGame(id) {
+      if (!isOwnerUnlocked) return;
+      appState.customFreeGames = (appState.customFreeGames || []).filter((g) => g.id !== id);
+      saveState();
+      renderFreeGames();
+      refreshOwnerPanel();
+      showToast('Free game deleted.');
+    }
+
+    function ownerChangePassword(e) {
+      e.preventDefault();
+      if (!isOwnerUnlocked) return;
+      const oldP = document.getElementById('owner-sec-old').value.trim();
+      const newP = document.getElementById('owner-sec-new').value.trim();
+      if (oldP !== appState.ownerPassword) {
+        showToast('Current password is incorrect.', 'error');
+        return;
+      }
+      if (!newP) return;
+      appState.ownerPassword = newP;
+      saveState();
+      e.target.reset();
+      showToast('Owner password updated.');
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSiteHeadline();
+      setSiteTheme(appState.theme || 'cyber');
+      updateOwnerHeaderUI();
+      updatePendingBadge();
+      renderHeroSlides();
+      restartHeroTimer();
+      renderFreeGames();
+      renderVipGroups();
+      startVipSlideRotation();
+    });
+  </script>
+</body>
+</html>
